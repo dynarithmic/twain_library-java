@@ -213,17 +213,26 @@ A typical program to set the JNI Version could look like this (you can also chec
 
 ```java
 import com.dynarithmic.twain.DTwainGlobalOptions;
+import com.dynarithmic.twain.DTwainConstants;
 //...
 public static void main(String [] args)
 {
-    // sets the JNI Version to use to be the 32-bit ANSI version
-    DTwainGlobalOptions.setJNIVersion(JNIVersion.JNI_32); // This is equivalent to 0
-    
-    // Does exactly the same thing as the line above
-    DTwainGlobalOptions.setJNIVersion("jni_32"); 
-    
-    // should print "0" to the console
-    System.out.println("JNI Version used: " + DTwainGlobalOptions.getJNIVersion()); 
+    try
+    {
+        // sets the JNI Version to use to be the 32-bit ANSI version
+        DTwainGlobalOptions.setJNIVersion(DTwainConstants.JNIVersion.JNI_32); // This is equivalent to 0
+
+        // Does exactly the same thing as the line above
+        DTwainGlobalOptions.setJNIVersion("jni_32");
+
+        // should print "0" to the console
+        System.out.println("JNI Version used: " + DTwainGlobalOptions.getJNIVersion());
+    }
+    catch (Exception ex)
+    {
+        System.out.println("exception caught: " + ex);
+        System.exit(0);
+    }
     
     // The rest of the program ...
     //...
