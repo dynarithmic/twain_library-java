@@ -21,6 +21,9 @@
  */
 package com.dynarithmic.twain.highlevel;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import com.dynarithmic.twain.DTwainConstants;
 import com.dynarithmic.twain.DTwainConstants.DSMType;
 
@@ -30,10 +33,12 @@ public class TwainStartupOptions
     private String sDSMSearchOrder;
     private String sDSMUserDir;
     private String sTemporaryDir;
+    private String sJXLLibraryPath;
     private boolean bAutoStartSession;
     private DSMType iDSM;
     private String sResourceLanguage = "english";
     private TwainAppInfo appInfo = new TwainAppInfo();
+    private Map<Integer, String> componentMap = new HashMap<>();
     public static final String DEFAULT_SEARCH = "CWSOU";
 
     public TwainStartupOptions()
@@ -42,6 +47,7 @@ public class TwainStartupOptions
         sDSMSearchOrder = DEFAULT_SEARCH;
         sDSMUserDir = "";
         sTemporaryDir = "";
+        sJXLLibraryPath = "";
         bAutoStartSession = true;
         iDSM = DTwainConstants.DSMType.LEGACY;
     }
@@ -58,11 +64,25 @@ public class TwainStartupOptions
         return this;
     }
 
+    public TwainStartupOptions setComponentPath(int component, String dir)
+    {
+        componentMap.put(component, dir);
+        return this;
+    }
+    
+
     public String getTemporaryDirectory()
     {
         return sTemporaryDir;
     }
 
+    public String getComponentPath(int component)
+    {
+        if ( componentMap.containsKey(component))
+            return componentMap.get(component);
+        return "";
+    }
+    
     public boolean isAutoStartSession()
     {
         return bAutoStartSession;

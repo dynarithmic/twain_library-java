@@ -3,7 +3,7 @@ This repositiory contains the new version of the Java Native Interface (JNI) bri
 
 Note that there is very little documentation to the new Java/JNI bridge.  Here is what you will need to get started:
 
-1. [Version 5.10.0 of the DTWAIN library](https://github.com/dynarithmic/twain_library?tab=readme-ov-file#anchor-dtwain-setup).  (For this release of the Java interface, you should be using [this release version](https://github.com/dynarithmic/twain_library/releases/tag/v5.10.0) of the DTWAIN library).
+1. [Version 5.10.1 of the DTWAIN library](https://github.com/dynarithmic/twain_library?tab=readme-ov-file#anchor-dtwain-setup).  (For this release of the Java interface, you should be using [this release version](https://github.com/dynarithmic/twain_library/releases/tag/v5.10.1) of the DTWAIN library).
 
 Choose either the [no_vcruntime or require_vcruntime](https://github.com/dynarithmic/twain_library/tree/master?tab=readme-ov-file#how-do-i-setup-dtwain-library-setup-building-the-application-and-running-the-application-1) version of the DTWAIN library.
 
@@ -11,8 +11,8 @@ From the DTWAIN library, you will need one or more of the dynamic link libraries
 
 2. The [JNI latest release DLL's](https://github.com/dynarithmic/twain_library-java/releases/tag/v2.0.0) found in the [32-bit (DTWAINJNI-Binaries-x32.zip)](https://github.com/dynarithmic/twain_library-java/releases/latest/download/DTWAINJNI-Binaries-x32.zip) and [64-bit (DTWAINJNI-Binaries-x64.zip)](https://github.com/dynarithmic/twain_library-java/releases/latest/download/DTWAINJNI-Binaries-x64.zip) zip files.  
 
-5. <a href="https://github.com/dynarithmic/twain_library-java/tree/master/external_jars" target="_blank">The dtwain-java-2.0.0 jar file and miscellaneous third-party libraries</a> must be incorporated into your Java project.  (Note that you must be familiar with adding third-party libraries to your Java project/application within your development environment).
-1. The <a href="https://github.com/dynarithmic/twain_library-java/blob/master/JNI_Source" target="_blank">dtwainjni.info</a> file must be accessible by the DLL's mentioned in the previous step.  The **dtwainjni.info** file basically is a bridge between the Java function and class signatures and the C++ translation of those function and class signatures to C++.  Without this file, usage of any of the Java functions that communicate to the JNI layer will throw a Java exception.  The **dtwainjni.info** file must be placed in the same directory as the JNI DLL that will be loaded at runtime.
+5. <a href="https://github.com/dynarithmic/twain_library-java/tree/master/external_jars" target="_blank">The dtwain-java-2.1.0 jar file and miscellaneous third-party libraries</a> must be incorporated into your Java project.  (Note that you must be familiar with adding third-party libraries to your Java project/application within your development environment).
+1. The <a href="https://github.com/dynarithmic/twain_library-java/blob/master/JNI_Source" target="_blank">dtwainjni.info</a> file must be accessible by the DLL's mentioned in the previous step.  The **dtwainjni.info** file basically is a bridge between the Java function and class signatures and the JNI/C++ translation of those function and class signatures to C++.  Without this file, or if using a corrupted and/or older version of the **dtwainjni.info** file, usage of any of the Java functions that communicate to the JNI layer will throw a Java exception.  The **dtwainjni.info** file must be placed in the same directory as the JNI DLL that will be loaded at runtime.
 
 Make sure you always use the latest version of **dtwainjni.info**.  Since this file can undergo changes between different versions of this library, it is important that you are running the **dtwainjni.info** that matches the version of the Java interface to DTWAIN.
 
@@ -213,17 +213,26 @@ A typical program to set the JNI Version could look like this (you can also chec
 
 ```java
 import com.dynarithmic.twain.DTwainGlobalOptions;
+import com.dynarithmic.twain.DTwainConstants;
 //...
 public static void main(String [] args)
 {
-    // sets the JNI Version to use to be the 32-bit ANSI version
-    DTwainGlobalOptions.setJNIVersion(JNIVersion.JNI_32); // This is equivalent to 0
-    
-    // Does exactly the same thing as the line above
-    DTwainGlobalOptions.setJNIVersion("jni_32"); 
-    
-    // should print "0" to the console
-    System.out.println("JNI Version used: " + DTwainGlobalOptions.getJNIVersion()); 
+    try
+    {
+        // sets the JNI Version to use to be the 32-bit ANSI version
+        DTwainGlobalOptions.setJNIVersion(DTwainConstants.JNIVersion.JNI_32); // This is equivalent to 0
+
+        // Does exactly the same thing as the line above
+        DTwainGlobalOptions.setJNIVersion("jni_32");
+
+        // should print "0" to the console
+        System.out.println("JNI Version used: " + DTwainGlobalOptions.getJNIVersion());
+    }
+    catch (Exception ex)
+    {
+        System.out.println("exception caught: " + ex);
+        System.exit(0);
+    }
     
     // The rest of the program ...
     //...
