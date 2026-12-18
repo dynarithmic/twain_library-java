@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2025 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@
 #define DTWAINJNI_STRINGER_2_(x) #x
 #define DTWAINJNI_STRINGER_(x) DTWAINJNI_STRINGER_2_(x)
 
-#define DTWAINJNI_BUILDNUMBER_VERSION 12
+#define DTWAINJNI_BUILDNUMBER_VERSION 11
 
 #define DTWAINJNI_VERINFO_BASEVERSION          DTWAINJNI_STRINGER_(DTWAINJNI_MAJOR_VERSION) "." DTWAINJNI_STRINGER_(DTWAINJNI_SUBVERSION_VERSION)
 #define DTWAINJNI_VERINFO_FILEVERSION          DTWAINJNI_VERINFO_BASEVERSION "." DTWAINJNI_STRINGER_(DTWAINJNI_PLACEHOLDER_VERSION) "." DTWAINJNI_BUILDVERSION
