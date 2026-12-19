@@ -2,9 +2,9 @@ DTWAIN-Java Version changes
 
 Version 2.2.0
 
-- Address issue with TwainSource.acquire() when setting the feeder, duplexer, and the area of interest when acuiring
+- Address issue with TwainSource.acquire() when setting the feeder, duplexer, and the area of interest when acquiring
   images.  The issue is that the area of interest may reset itself to the full page if the feeder and duplex are 
-  enabled
+  enabled.
 
 - Allow the application to use the default "Select Source" dialog title instead of having the program provide the dialog title.   
   By default, the default dialog title will always be used.  To override this and use your own title for the dialog, the 
