@@ -16,7 +16,7 @@ Version 2.2.0
                         setTitle(title);
         TwainSource ts = twainSession.selectSource(selectorOptions);
 
-  the useDefaultTitle() flag is set to false to allow the custom titlw to be used.
+  the useDefaultTitle() flag is set to false to allow the custom titl3 to be used.
 
 - Add TIFF CCITT RLE, TIFF CCITT RLEW file formats when acquiring to image files.  The Big TIFF variants to these formats
   have also been added (see the DTwainConstants.FileType for all the available file types).
