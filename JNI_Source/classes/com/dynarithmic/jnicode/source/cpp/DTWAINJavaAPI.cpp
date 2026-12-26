@@ -164,7 +164,7 @@ class JavaCallback : public JavaAdapter
         // these functions are sent to DTWAIN for the callback setup
         static LRESULT CALLBACK DTWAINCallback(WPARAM w, LPARAM l, callback_type This);
 
-        static LRESULT CALLBACK DTWAINLoggerCallback(LPCTSTR str, LONG64);
+        static LRESULT CALLBACK DTWAINLoggerCallback(LPCWSTR str, LONG64);
 
         // Constructor
         JavaCallback(JNIEnv * pEnv);
@@ -216,7 +216,7 @@ LRESULT CALLBACK JavaCallback::DTWAINCallback(WPARAM w, LPARAM l, JavaCallback::
     return static_cast<callback_type>(retval);
 }
 
-LRESULT CALLBACK JavaCallback::DTWAINLoggerCallback(LPCTSTR str, LONG64)
+LRESULT CALLBACK JavaCallback::DTWAINLoggerCallback(LPCWSTR str, LONG64)
 {
     JavaCallbackPtr pCallback = g_pDTwainAPICallback;
     if ( !pCallback )
@@ -229,7 +229,7 @@ LRESULT CALLBACK JavaCallback::DTWAINLoggerCallback(LPCTSTR str, LONG64)
     JNIEnv* pEnv = pCallback->getJNIEnv();
     pEnv->CallStaticVoidMethod(pCallInfo.m_jCallbackClass,
                                pCallInfo.m_jCallbackMethodID,
-                               CreateJStringFromCString(pEnv, str));
+                               CreateJStringFromCStringW(pEnv, str));
     return 0;
 }
 
@@ -471,7 +471,7 @@ JNIEXPORT jlong JNICALL Java_com_dynarithmic_twain_DTwainJavaAPI_DTWAIN_1SysInit
       if ( retValue )
       {
           // set the callback for the DTWAIN logger
-          API_INSTANCE DTWAIN_SetLoggerCallback(JavaCallback::DTWAINLoggerCallback, 0LL);
+          API_INSTANCE DTWAIN_SetLoggerCallbackW(JavaCallback::DTWAINLoggerCallback, 0LL);
           const JavaCallbackPtr pCallback = g_pDTwainAPICallback;
           if ( pCallback )
               API_INSTANCE DTWAIN_SetCallback(JavaCallback::DTWAINCallback, reinterpret_cast<JavaCallback::callback_type>(pCallback.get()));
