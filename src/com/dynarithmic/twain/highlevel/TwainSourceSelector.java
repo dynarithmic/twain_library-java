@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -61,13 +61,10 @@ public class TwainSourceSelector
             else
             if ( selectOpts.isSelectUsingSourceName())
                 return theInterface.DTWAIN_SelectSourceByName(selectOpts.getSourceName());
-            return theInterface.DTWAIN_SelectSource2Ex(selectOpts.getTitle(),
-                                                             selectOpts.getXPos(),
-                                                             selectOpts.getYPos(),
-                                                             selectOpts.getIncludedNamesAsString(),
-                                                             selectOpts.getExcludedNamesAsString(),
-                                                             selectOpts.getNameMappingAsString(),
-                                                             selectOpts.generateOptions());
+            return theInterface.DTWAIN_SelectSource2(selectOpts.getTitle(),
+                                                     selectOpts.getXPos(),
+                                                     selectOpts.getYPos(),
+                                                     selectOpts.generateOptions());
         }
         catch (DTwainJavaAPIException e)
         {

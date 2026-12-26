@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -41,6 +41,7 @@ public class TwainSourceDialog
     private boolean bSortNames = false;
     private boolean bHorizScroll = false;
     private boolean bTopmostWindow = false;
+    private boolean bUseDefaultTitle = true;
     private String sTitle = "TWAIN Select Source";
 
     private List<String> sIncludeList = new ArrayList<>();
@@ -60,6 +61,7 @@ public class TwainSourceDialog
     public TwainSourceDialog  sortNames(boolean bSet) { bSortNames = bSet; return this; }
     public TwainSourceDialog  topmostWindow(boolean bSet ) { bTopmostWindow = bSet; return this; }
     public TwainSourceDialog  horizontalScroll(boolean bSet) { bHorizScroll = bSet; return this; }
+    public TwainSourceDialog  useDefaultTitle(boolean bSet) { bUseDefaultTitle = bSet; return this; } 
     public TwainSourceDialog  setXYPos(int X, int Y) { xPos = X; yPos = Y; return this; }
     public TwainSourceDialog  setXPos(int X) { xPos = X; return this; }
     public TwainSourceDialog  setYPos(int Y) { yPos = Y; return this; }
@@ -117,6 +119,8 @@ public class TwainSourceDialog
             value += DTwainConstants.TwainDialogOptions.USEEXCLUDENAMES.value();
         if ( !getNameMappingAsString().isEmpty())
             value += DTwainConstants.TwainDialogOptions.USENAMEMAPPING.value();
+        if ( bUseDefaultTitle )
+        	value += DTwainConstants.TwainDialogOptions.USEDEFAULTTITLE.value();
         return value;
     }
 

@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -487,7 +487,7 @@ public class TwainSource
         }
 
         boolean isDuplexOn = this.acquireCharacteristics.getPaperHandlingOptions().isDuplexEnabled();
-        handle.DTWAIN_EnableDuplex(sourceHandle, isDuplexOn);
+        
         if ( bFstatus )
         {
             TwainAcquireArea tAcquire = new TwainAcquireArea(acquireCharacteristics.getPagesSupportOptions().getFrame());
@@ -495,6 +495,9 @@ public class TwainSource
             {
                 handle.DTWAIN_SetAcquireArea(sourceHandle,DTwainConstants.DTWAIN_AREASET,tAcquire);
             }
+
+            handle.DTWAIN_EnableDuplex(sourceHandle, isDuplexOn);
+
             AcquireType transtype = acquireCharacteristics.getGeneralOptions().getAcquireType();
             if ( transtype == AcquireType.NATIVEFILE ||
                  transtype == AcquireType.BUFFEREDFILE ||
@@ -504,7 +507,7 @@ public class TwainSource
         }
         return new AcquireReturnInfo(ErrorCode.ERROR_NONE, null);
     }
-
+    
     private AcquireReturnInfo acquireToFile(AcquireType transtype) throws DTwainJavaAPIException
     {
         DTwainJavaAPI handle = twainSession.getAPIHandle();

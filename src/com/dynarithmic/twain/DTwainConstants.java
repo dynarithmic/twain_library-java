@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -347,6 +347,8 @@ public class DTwainConstants
         TIFFJPEG (803),
         TIFFJBIG (804),
         TIFFPIXARLOG (805),
+        TIFFCCITTRLE (806),
+        TIFFCCITTRLEW (807),
         TIFFNONEMULTI (900),
         TIFFG3MULTI (901),
         TIFFG4MULTI (902),
@@ -356,6 +358,8 @@ public class DTwainConstants
         TIFFLZWMULTI (906),
         TIFFJBIGMULTI (907),
         TIFFPIXARLOGMULTI (908),
+        TIFFCCITTRLEMULTI (909),
+        TIFFCCITTRLEWMULTI (910),
         WMF (850),
         EMF (851),
         GIF (950),
@@ -395,6 +399,10 @@ public class DTwainConstants
         BIGTIFFG4MULTI      (11014),
         BIGTIFFJPEG         (11015),
         BIGTIFFJPEGMULTI    (11016),
+        BIGTIFFCCITTRLE     (11017),
+        BIGTIFFCCITTRLEMULTI (11018),
+        BIGTIFFCCITTRLEW  (11019),
+        BIGTIFFCCITTRLEWMULTI   (11020),	
         JPEGXR              (12000),
         SVG                 (13000),
         SVGZ                (13001),
@@ -437,7 +445,7 @@ public class DTwainConstants
     public enum FileTypeMultiPage implements OrdinalEnum
     {
         PCX (FileType.DCX.value()),
-        PDF (FileType.PDF.value()),
+        PDF (FileType.PDFMULTI.value()),
         TIFFNOCOMPRESS (FileType.TIFFNONEMULTI.value()),
         TIFFG3 (FileType.TIFFG3MULTI.value()),
         TIFFG4 (FileType.TIFFG4MULTI.value()),
@@ -445,6 +453,8 @@ public class DTwainConstants
         TIFFDEFLATE (FileType.TIFFDEFLATEMULTI.value()),
         TIFFJPEG (FileType.TIFFJPEGMULTI.value()),
         TIFFLZW (FileType.TIFFLZWMULTI.value()),
+        TIFFCCITTRLE (FileType.TIFFCCITTRLEMULTI.value()),
+        TIFFCCITTRLEW (FileType.TIFFCCITTRLEWMULTI.value()),
         BIGTIFFNOCOMPRESS (FileType.TIFFNONEMULTI.value()),
         BIGTIFFG3 (FileType.BIGTIFFG3MULTI.value()),
         BIGTIFFG4 (FileType.BIGTIFFG4MULTI.value()),
@@ -452,6 +462,8 @@ public class DTwainConstants
         BIGTIFFDEFLATE (FileType.BIGTIFFDEFLATEMULTI.value()),
         BIGTIFFJPEG (FileType.BIGTIFFJPEGMULTI.value()),
         BIGTIFFLZW (FileType.BIGTIFFLZWMULTI.value()),
+        BIGTIFFCCITTRLE (FileType.BIGTIFFCCITTRLEMULTI.value()),
+        BIGTIFFCCITTRLEW (FileType.BIGTIFFCCITTRLEWMULTI.value()),
         POSTSCRIPT1 (FileType.POSTSCRIPT1MULTI.value()),
         POSTSCRIPT2 (FileType.POSTSCRIPT2MULTI.value()),
         POSTSCRIPT3 (FileType.POSTSCRIPT3MULTI.value()),
@@ -746,7 +758,10 @@ public class DTwainConstants
         ERROR_JPEGXL_NOTAVAILABLE (-1094),
         ERROR_JXL_ALREADYLOADED (-1095),
         ERROR_INVALID_PATH      (-1096),
-        
+        ERROR_REGISTERWINDOWMESSAGE (-1097),
+        ERROR_LANGRESOURCEINUSE (-1098),
+        ERROR_LANGRESOURCENOTLOADED (-1099),
+
         TWAIN_ERROR_LOW_MEMORY (-1100),
         TWAIN_ERROR_FALSE_ALARM (-1101),
         TWAIN_ERROR_BUMMER (-1102),
@@ -886,7 +901,11 @@ public class DTwainConstants
         ERROR_INVALID_PDFTEXTELEMENT  (-2505),
         ERROR_SETCAP_FAILED           (-2506),
         ERROR_CAP_INVALIDSTATE        (-2507),
-        ERROR_GETCAP_FAILED           (-2508);
+        ERROR_GETCAP_FAILED           (-2508),
+    	ERROR_LANGRESOURCE_FILEOPEN   (-2509),
+    	ERROR_IMAGEPAGESAVE           (-2510),
+    	ERROR_IMAGEFILESAVE           (-2511),
+    	ERROR_NOBARCODESFOUND         (-2512);
 
         private final int enumValue;
         ErrorCode(int i)
